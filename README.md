@@ -6,6 +6,8 @@
 
 Built by a team of five for a real client brief, as a University of Melbourne software project (COMP30022).
 
+**[Open the app →](https://care-compass-oui3989jz-mrthief123s-projects.vercel.app/sign-in)**
+
 ![Family dashboard showing today's care, overdue items and recent activity](docs/readme/family-home.png)
 
 <sub>Every name, record and dollar figure in these screenshots is synthetic.</sub>
