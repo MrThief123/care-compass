@@ -6,6 +6,8 @@
 
 Built by a team of five for a real client brief, as a University of Melbourne software project (COMP30022).
 
+**[Open the app →](https://care-compass-test.vercel.app/sign-in)**
+
 ![Family dashboard showing today's care, overdue items and recent activity](docs/readme/family-home.png)
 
 <sub>Every name, record and dollar figure in these screenshots is synthetic.</sub>
@@ -91,6 +93,19 @@ Key decisions:
 - **Recurring events are computed, not copied.** A care event stores its rule once. Occurrences are worked out on read, with separate records for exceptions and completions, so a schedule can run for a lifetime.
 - **One timezone rule.** All business logic uses `Australia/Melbourne`, including daylight saving changes.
 
+## Challenges and how we solved them
+
+| Challenge | What we did | Result |
+|---|---|---|
+| **Pages slowed to a crawl at scale.** With 500 recurring events per client, the Home page took about 65 seconds because every read expanded all history before filtering | Profiled it, then rewrote the recurrence engine to jump straight to the requested date range and to count past occurrences without building them | Home page p95 of 822 ms on a 50-client test set, measured locally ([report](docs/PERFORMANCE_REPORT.md)) |
+| **Two-factor could be bypassed.** Our own audit found 2FA was checked only by the app, so an admin password alone still worked against the data API | Moved the check into the database functions behind every admin permission | A password-only admin session gets no admin access |
+| **Auth emails were broken although tests passed.** Reset and invite links failed, because no test opened a real email | Fixed both flows and added tests that read the message from a local mail server and follow the link | Both journeys are tested end to end |
+| **Credentials could land in the URL** if someone submitted a sign-in form before the page finished loading | Made every auth form submit by POST | Passwords stay out of URLs and history |
+| **Five people changing one database and shared code.** Long-lived dashboard branches exposed clashes late, including two migrations with the same version | Moved to short feature branches off `main`, one schema change per table at a time, additive migrations only | Conflicts surface per feature, not in bulk |
+| **Date and time bugs.** Daylight saving and tests that failed only near certain hours | Centralised recurrence and timezone logic, and pinned the clock in tests | Repeatable results at any time of day |
+
+**Still to improve:** an [accessibility audit](docs/ACCESSIBILITY_REPORT.md) passed the keyboard journeys but found colour-contrast issues in calendars, date pickers and avatars. The fixes are documented and not yet made.
+
 ## Security and privacy
 
 This is health and financial information about vulnerable people, so access control was designed in, not added later.
@@ -107,19 +122,6 @@ This is health and financial information about vulnerable people, so access cont
 | **Secrets** | The service-role key is limited to background jobs by a lint rule, and a CI check keeps it out of the browser bundle |
 | **Job endpoints** | Protected by a shared secret compared in constant time |
 | **Verification** | pgTAP and integration regression tests for access rules, with a generated [permission matrix](docs/security/PERMISSION_MATRIX.md) |
-
-## Challenges and how we solved them
-
-| Challenge | What we did | Result |
-|---|---|---|
-| **Pages slowed to a crawl at scale.** With 500 recurring events per client, the Home page took about 65 seconds because every read expanded all history before filtering | Profiled it, then rewrote the recurrence engine to jump straight to the requested date range and to count past occurrences without building them | Home page p95 of 822 ms on a 50-client test set, measured locally ([report](docs/PERFORMANCE_REPORT.md)) |
-| **Two-factor could be bypassed.** Our own audit found 2FA was checked only by the app, so an admin password alone still worked against the data API | Moved the check into the database functions behind every admin permission | A password-only admin session gets no admin access |
-| **Auth emails were broken although tests passed.** Reset and invite links failed, because no test opened a real email | Fixed both flows and added tests that read the message from a local mail server and follow the link | Both journeys are tested end to end |
-| **Credentials could land in the URL** if someone submitted a sign-in form before the page finished loading | Made every auth form submit by POST | Passwords stay out of URLs and history |
-| **Five people changing one database and shared code.** Long-lived dashboard branches exposed clashes late, including two migrations with the same version | Moved to short feature branches off `main`, one schema change per table at a time, additive migrations only | Conflicts surface per feature, not in bulk |
-| **Date and time bugs.** Daylight saving and tests that failed only near certain hours | Centralised recurrence and timezone logic, and pinned the clock in tests | Repeatable results at any time of day |
-
-**Still to improve:** an [accessibility audit](docs/ACCESSIBILITY_REPORT.md) passed the keyboard journeys but found colour-contrast issues in calendars, date pickers and avatars. The fixes are documented and not yet made.
 
 ## How we worked
 
