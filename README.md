@@ -8,9 +8,11 @@ Built by a team of five for a real client brief, as a University of Melbourne so
 
 **[Open the app →](https://care-compass-test.vercel.app/sign-in)**
 
-![Family dashboard showing today's care, overdue items and recent activity](docs/readme/family-home.png)
+## See it in action
 
-<sub>Every name, record and dollar figure in these screenshots is synthetic.</sub>
+One task, followed across all three roles: a carer ticks off a physiotherapy session, the family sees who did it, the budget is charged, and the admin reviews overdue care.
+
+![Animated walkthrough of the carer, family and admin dashboards](docs/readme/demo.gif)
 
 ## The problem
 
@@ -38,12 +40,6 @@ Also included:
 - **Pending costs:** care is never blocked by money. A cost a budget cannot cover is held, flagged and paid when funds arrive.
 - **Lifetime records:** documents, completion history and an append-only audit log.
 - **Scheduled emails** for budget thresholds, pending costs and overdue care.
-
-## See it in action
-
-One task, followed across all three roles: a carer ticks off a physiotherapy session, the family sees who did it, the budget is charged, and the admin reviews overdue care.
-
-![Animated walkthrough of the carer, family and admin dashboards](docs/readme/demo.gif)
 
 ## Screenshots
 
