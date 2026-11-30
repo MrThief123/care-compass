@@ -39,6 +39,12 @@ Also included:
 - **Lifetime records:** documents, completion history and an append-only audit log.
 - **Scheduled emails** for budget thresholds, pending costs and overdue care.
 
+## See it in action
+
+One task, followed across all three roles: a carer ticks off a physiotherapy session, the family sees who did it, the budget is charged, and the admin reviews overdue care.
+
+![Animated walkthrough of the carer, family and admin dashboards](docs/readme/demo.gif)
+
 ## Screenshots
 
 ### Family
